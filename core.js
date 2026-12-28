@@ -65,6 +65,18 @@
     return { attempts, reviews, stars };
   }
 
-  const api = { grade, wrongList, parseQuick, typeOf, passageOf, gradeOf, checkData, checkRecord };
+  // 채점 링크에 담긴 정답표. 시험마다 51글자: 시험 6자리 + 답 45개(2점은 1~5, 3점은 a~e).
+  function readKey(code) {
+    if (!code || code.length % 51 || !/^(\d{6}[1-5a-e]{45})+$/.test(code)) return null;
+    const exams = code.match(/.{51}/g).map(s => {
+      const c = [...s.slice(6)], three = c.flatMap((x, i) => x > '9' ? [i + 1] : []);
+      return { id: s.slice(0, 6), ans: c.map(x => x > '9' ? x.charCodeAt(0) - 96 : +x), three, p: [] };
+    });
+    if (exams.some(e => e.three.length !== 10)) return null;
+    return { kind: 'eng-guide', ver: 1, made: '', keyOnly: true, exams };
+  }
+  const makeKey = exams => exams.map(e => e.id + e.ans.map((n, i) => e.three.includes(i + 1) ? 'abcde'[n - 1] : n).join('')).join('');
+
+  const api = { readKey, makeKey, grade, wrongList, parseQuick, typeOf, passageOf, gradeOf, checkData, checkRecord };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

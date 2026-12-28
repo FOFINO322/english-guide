@@ -44,7 +44,7 @@ const qLabel = q => q === 41 ? '41~42' : q === 43 ? '43~45' : String(q);
 const pType = q => q === 41 ? '장문' : q === 43 ? '이어진 장문' : Core.typeOf(q);
 const day = t => { const d = new Date(t); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
 const lastOf = id => attempts().filter(a => a.ex === id).sort((a, b) => b.at - a.at)[0];
-const passLink = (id, q) => { const p = Core.passageOf(q); return p ? `#/e/${id}/${p}` : ''; };
+const passLink = (id, q) => { const p = Core.passageOf(q); return p && exam(id).p.some(x => x.q === p) ? `#/e/${id}/${p}` : ''; };
 const options = (list, cur) => list.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
 function download(name, obj) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' }));
@@ -117,7 +117,7 @@ V.home = () => {
     : `<div><h2>답만 적으면 점수와 오답이<br>바로 정리됩니다</h2><p>45문항을 OMR 카드에 표시하면 배점대로 채점하고, 틀린 문제는 오답노트에 모아 둡니다.</p><div class="row"><a class="btn sun" href="#/omr/${pick.id}">${exName(pick.id)} ${writing ? '이어 적기' : '답 적기'}</a></div></div>${sampleCard()}`;
   main.innerHTML = `<h1 class="sr">시험 고르기</h1><section class="hero">${hero}</section>` + years.map(y => `<section class="yr"><h2>${y}</h2><div class="months">` + DATA.exams.filter(e => e.id.startsWith(y)).reverse().map(e => {
     const a = lastOf(e.id), s = a && score(a), n = draft(e.id).filter(Boolean).length;
-    return `<div class="tile${a ? ' has' : ''}"><a class="mon" href="#/e/${e.id}"><b>${+e.id.slice(4)}월</b><span>${a ? `${s}점 · ${Core.gradeOf(s)}등급` : n ? `${n}문항 적는 중` : exNote(e.id) || `지문 ${e.p.length}개`}</span></a><div class="two"><a href="#/e/${e.id}">해설</a><a href="#/omr/${e.id}">채점</a></div></div>`;
+    return `<div class="tile${a ? ' has' : ''}"><a class="mon" href="#/e/${e.id}"><b>${+e.id.slice(4)}월</b><span>${a ? `${s}점 · ${Core.gradeOf(s)}등급` : n ? `${n}문항 적는 중` : exNote(e.id) || (DATA.keyOnly ? '45문항' : `지문 ${e.p.length}개`)}</span></a><div class="two">${DATA.keyOnly ? '' : `<a href="#/e/${e.id}">해설</a>`}<a href="#/omr/${e.id}">채점</a></div></div>`;
   }).join('') + '</div></section>').join('');
 };
 const sampleCard = () => `<div class="mini" aria-hidden="true">${[2, 4, 1, 5, 3].map((m, i) => `<div><b>${i + 1}</b>${[1, 2, 3, 4, 5].map(n => `<i class="${n === m ? 'on' : ''}">${n}</i>`).join('')}</div>`).join('')}</div>`;
@@ -127,10 +127,10 @@ const covers = q => q === 41 ? [41, 42] : q === 43 ? [43, 44, 45] : [q];
 V.exam = id => {
   const e = exam(id), a = lastOf(id), g = a && Core.grade(e, a.ans), wr = wrongAt(id);
   main.innerHTML = `<div class="head"><div><h1>${exName(id)}</h1><p class="sub">고2 영어 모의고사${exNote(id) ? ', ' + exNote(id) : ''}</p></div>
-  <div class="row"><a class="btn" href="#/words?ex=${id}">단어 모아 보기</a><a class="btn pri" href="#/omr/${id}">OMR 채점</a></div></div>
+  <div class="row">${DATA.keyOnly ? '' : `<a class="btn" href="#/words?ex=${id}">단어 모아 보기</a>`}<a class="btn pri" href="#/omr/${id}">OMR 채점</a></div></div>
   ${g ? `<a class="last" href="#/r/${esc(a.id)}"><b>${g.score}점</b><span>${g.grade}등급, 틀린 문항 ${45 - g.right}개</span><em>결과 보기</em></a>` : ''}
-  ${GROUPS.map(([t, x, y]) => `<section class="grp"><h2>${t}</h2><div class="qs">${e.p.filter(p => p.q >= x && p.q <= y).map(p => { const w = covers(p.q).filter(q => wr.has(q)); return `<a class="q" href="#/e/${id}/${p.q}"><b>${qLabel(p.q)}</b><span><small>${pType(p.q)}${w.length ? ` <span class="pill bad">${w.length > 1 || p.q > 40 ? w.join(', ') + '번 ' : ''}틀림</span>` : ''}</small>${esc(p.t)}</span></a>`; }).join('')}</div></section>`).join('')}
-  <p class="sub small">듣기(1~17번)와 안내문(27, 28번)은 채점만 되고 지문 해설은 없습니다.</p>`;
+  ${DATA.keyOnly ? '<p class="card">지문, 해석, 어법은 PDF 해설지에서 보세요. 여기서는 채점과 오답 정리를 할 수 있습니다.</p>' : GROUPS.map(([t, x, y]) => `<section class="grp"><h2>${t}</h2><div class="qs">${e.p.filter(p => p.q >= x && p.q <= y).map(p => { const w = covers(p.q).filter(q => wr.has(q)); return `<a class="q" href="#/e/${id}/${p.q}"><b>${qLabel(p.q)}</b><span><small>${pType(p.q)}${w.length ? ` <span class="pill bad">${w.length > 1 || p.q > 40 ? w.join(', ') + '번 ' : ''}틀림</span>` : ''}</small>${esc(p.t)}</span></a>`; }).join('')}</div></section>`).join('')}
+  <p class="sub small"${DATA.keyOnly ? ' hidden' : ''}>듣기(1~17번)와 안내문(27, 28번)은 채점만 되고 지문 해설은 없습니다.</p>`;
 };
 let tab = 'ans';
 V.passage = (id, q) => {
@@ -208,7 +208,7 @@ V.wrong = qs => {
 const wrongCard = w => {
   const l = passLink(w.ex, w.q), k = w.ex + '-' + w.q, p = l && exam(w.ex).p.find(x => x.q === Core.passageOf(w.q));
   return `<article class="wq" data-k="${k}"><div class="row"><h3><b>${w.q}</b>${exName(w.ex)}</h3><span class="pill">${w.type}</span><span class="pill">${w.point}점</span>${w.count > 1 ? `<span class="pill warn">${w.count}번 틀림</span>` : ''}${w.done ? '<span class="pill ok">복습함</span>' : ''}</div>
-  ${p ? '' : `<p class="sub">${w.q <= 17 ? '듣기 문항입니다. 시험 폴더의 듣기 파일과 대본으로 확인하세요.' : '안내문 문항입니다. 시험지에서 다시 확인하세요.'}</p>`}
+  ${p ? '' : `<p class="sub">${w.q <= 17 ? '듣기 문항입니다. 시험 폴더의 듣기 파일과 대본으로 확인하세요.' : Core.passageOf(w.q) ? `PDF 해설지의 ${exName(w.ex)} ${qLabel(Core.passageOf(w.q))}번에서 확인하세요.` : '안내문 문항입니다. 시험지에서 다시 확인하세요.'}</p>`}
   <p class="small">지난번 내 답 ${CIR[w.mine]} <span class="reveal" hidden>· 정답 <strong>${CIR[w.correct]}</strong>${p ? `<br>주제: ${esc(p.t)}` : ''}</span></p>
   <div class="try row"><span class="small">다시 풀기</span>${[1, 2, 3, 4, 5].map(n => `<button class="bub" data-act="retry" data-n="${n}" aria-pressed="false" aria-label="${n}번 고르기"><span>${n}</span></button>`).join('')}<span class="msg" role="status"></span></div>
   <label class="field"><span class="small">틀린 이유 메모</span><textarea data-memo maxlength="500">${esc(w.memo)}</textarea></label>
@@ -236,18 +236,31 @@ function drawWords() {
 }
 V.set = () => {
   main.innerHTML = `<div class="head"><h1>설정</h1></div>
-  <section class="card"><h2>지문 자료</h2><p>시험 ${DATA.exams.length}회, 지문 ${DATA.exams.reduce((n, e) => n + e.p.length, 0)}개 (${esc(DATA.made)} 만듦)</p>${window.EMBED ? '<p class="sub">이 파일 안에 지문이 들어 있습니다.</p>' : `<br><div class="row"><label class="btn">다른 자료 파일로 바꾸기<input class="hide-input" type="file" id="file" accept=".json,application/json"></label><button class="btn bad" data-act="wipe">이 기기에서 자료 지우기</button></div>`}<div id="fileErr"></div></section>
+  <section class="card"><h2>지문 자료</h2><p>${DATA.keyOnly ? `시험 ${DATA.exams.length}회의 정답과 배점만 들어 있습니다. 지문 파일을 넣으면 해설도 볼 수 있습니다.` : `시험 ${DATA.exams.length}회, 지문 ${DATA.exams.reduce((n, e) => n + e.p.length, 0)}개 (${esc(DATA.made)} 만듦)`}</p>${window.EMBED ? '<p class="sub">이 파일 안에 지문이 들어 있습니다.</p>' : `<br><div class="row"><label class="btn">${DATA.keyOnly ? '지문 파일 넣기' : '다른 자료 파일로 바꾸기'}<input class="hide-input" type="file" id="file" accept=".json,application/json"></label><button class="btn bad" data-act="wipe">이 기기에서 자료 지우기</button></div>`}<div id="fileErr"></div></section>
   <section class="card"><h2>내 기록</h2><p>채점 ${attempts().length}번, 외울 단어 ${stars().length}개. 기록은 이 브라우저에만 있으므로 가끔 파일로 저장해 두세요. 다른 기기로 옮길 때도 이 파일을 씁니다.</p><br><div class="row"><button class="btn" data-act="export">기록 파일로 저장</button><label class="btn">기록 불러오기<input class="hide-input" type="file" id="recFile" accept=".json,application/json"></label><button class="btn bad" data-act="wiperec">기록 모두 지우기</button></div></section>
   <section class="card"><h2>출처</h2><p>지문, 해석, 정답과 일부 단어는 시도교육청 전국연합학력평가와 EBSi 해설에서 가져왔습니다. 주제, 어법 설명과 나머지 단어는 공부용으로 따로 정리한 것입니다. 자료 파일을 다른 사람에게 나누어 주거나 인터넷에 올리지 마세요.</p></section>`;
 };
 
 /* ---------- 이동 ---------- */
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
+async function takeKey(code, id) {
+  const d = Core.readKey(code);
+  if (!d) { if (DATA) { toast('채점 링크가 잘렸습니다. PDF에서 다시 눌러 주세요.'); return go('#/'); } return V.start('채점 링크가 잘렸습니다. PDF에서 버튼을 다시 눌러 주세요.'); }
+  if (!DATA || DATA.keyOnly) { // 지문까지 넣어 둔 기기라면 그 자료를 그대로 쓴다
+    DATA = d; ALLW = null;
+    try { await idb('readwrite', s => s.put(d, 'data')); navigator.storage?.persist?.(); } catch { /* 링크로 다시 열면 된다 */ }
+  }
+  history.replaceState(null, '', exam(id) ? '#/omr/' + id : '#/'); route();
+}
 function route(keep) {
+  const k = location.hash.match(/^#\/key\/([^/]*)(?:\/(\d{6}))?$/);
+  if (k) return takeKey(k[1], k[2]);
   if (!DATA) return;
   const [path, query] = (location.hash.slice(1) || '/').split('?'), s = path.split('/').filter(Boolean), qs = new URLSearchParams(query || '');
   if (s[0] !== 'omr') edit = null;
-  $('#top').hidden = false; let nav = 'home', y = scrollY;
+  $('#top').hidden = false; document.querySelector('[data-nav=words]').hidden = !!DATA.keyOnly;
+  if (DATA.keyOnly && s[0] === 'words') return go('#/');
+  let nav = 'home', y = scrollY;
   if ((s[0] === 'e' || s[0] === 'omr') && !exam(s[1])) return go('#/');
   if (s[0] === 'e') s[2] ? V.passage(s[1], +s[2]) : V.exam(s[1]);
   else if (s[0] === 'omr') V.omr(s[1]);
@@ -255,7 +268,11 @@ function route(keep) {
   else if (s[0] === 'wrong') { nav = 'wrong'; V.wrong(qs); }
   else if (s[0] === 'words') { nav = 'words'; V.words(qs); }
   else if (s[0] === 'set') { nav = 'set'; V.set(); }
-  else V.home();
+  else {
+    V.home();
+    // 첫 화면 주소에 정답표를 남겨, 홈 화면에 추가해도 파일 없이 열리게 한다.
+    if (DATA.keyOnly) history.replaceState(null, '', '#/key/' + Core.makeKey(DATA.exams));
+  }
   main.querySelectorAll('[data-h]').forEach(x => x.style.height = x.dataset.h + '%');
   main.querySelectorAll('[data-w]').forEach(x => x.tagName === 'I' && (x.style.width = x.dataset.w + '%'));
   document.querySelectorAll('[data-nav]').forEach(a => a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -365,5 +382,7 @@ main.addEventListener('submit', async e => {
   if (store.mem) toast('이 앱은 저장을 막고 있어서 닫으면 기록이 사라집니다.');
   if (window.EMBED) DATA = window.EMBED; // PC 전용 파일에는 지문이 들어 있다
   else try { DATA = await idb('readonly', s => s.get('data')); } catch { /* 저장소를 못 쓰는 브라우저: 매번 불러온다 */ }
-  if (DATA && !Core.checkData(DATA)) route(); else { DATA = null; V.start(); }
+  if (DATA && Core.checkData(DATA)) DATA = null;
+  if (DATA || location.hash.startsWith('#/key/')) route(); else V.start();
+  if (location.protocol === 'https:') navigator.serviceWorker?.register('sw.js').catch(() => {});
 })();

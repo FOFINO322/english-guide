@@ -75,6 +75,7 @@ main{max-width:1140px;margin:0 auto;padding:28px 28px 80px}
 .tile .mon:hover b{color:var(--pri)}
 .tile.has .mon{background:var(--pri-soft)}.tile.has .mon span{color:var(--pri);font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.two a:only-child{grid-column:1/-1}
 .two a{min-height:44px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:.95rem}
 .two a+a{border-left:1px solid var(--line)}
 .two a:hover{background:var(--pri);color:var(--pri-ink)}

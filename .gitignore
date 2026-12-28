@@ -8,3 +8,5 @@
 !core.js
 !app.js
 !icon.svg
+!icon.png
+!sw.js
