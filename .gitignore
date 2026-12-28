@@ -1,0 +1,10 @@
+# 화면 파일만 올린다. 지문 자료와 채점 기록은 절대 올리지 않는다.
+*
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!style.css
+!core.js
+!app.js
+!icon.svg

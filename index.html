@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="내 기기에 있는 자료 파일을 불러와 쓰는 고2 영어 모의고사 지문 해설지">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>영어 지문 해설지</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <a class="brand" href="#/">영어 지문 해설지</a>
+  <nav id="nav" aria-label="주 메뉴">
+    <a href="#/" data-nav="home">시험</a>
+    <a href="#/wrong" data-nav="wrong">오답노트</a>
+    <a href="#/words" data-nav="words">단어장</a>
+    <a href="#/set" data-nav="set">설정</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><noscript>이 프로그램은 자바스크립트를 켜야 쓸 수 있습니다.</noscript></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="ask"><form method="dialog"><p id="askText"></p><div class="row end"><button class="btn" value="no">취소</button><button class="btn" id="askYes" value="yes">확인</button></div></form></dialog>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
