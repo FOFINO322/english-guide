@@ -6,8 +6,14 @@ let DATA = null;
 
 /* ---------- 저장 ---------- */
 const KEY = 'eng-guide:';
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch { toast('저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.'); return false; } };
+// 저장을 막는 앱에서도 채점은 되도록, 막혔으면 창이 열려 있는 동안만 기억한다.
+const store = (() => {
+  try { localStorage.setItem(KEY + 't', '1'); localStorage.removeItem(KEY + 't'); return localStorage; } catch {
+    const m = {}; return { mem: true, getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v; }, removeItem: k => { delete m[k]; }, keys: () => Object.keys(m) };
+  }
+})();
+const load = (k, d) => { try { return JSON.parse(store.getItem(KEY + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { store.setItem(KEY + k, JSON.stringify(v)); return true; } catch { toast('저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.'); return false; } };
 const attempts = () => load('attempts', []);
 const reviews = () => load('reviews', {});
 const stars = () => load('stars', []);
@@ -307,7 +313,7 @@ const A = {
     const L = attempts(); let a = edit && L.find(x => x.id === edit);
     if (a) a.ans = d; else L.push(a = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ex: id, at: Date.now(), ans: d });
     if (!save('attempts', L)) return;
-    localStorage.removeItem(KEY + 'draft:' + id); go('#/r/' + a.id);
+    store.removeItem(KEY + 'draft:' + id); go('#/r/' + a.id);
   },
   edit: async b => {
     const a = attempts().find(x => x.id === b.dataset.id);
@@ -332,7 +338,7 @@ const A = {
   onlystar: b => { S.star = !S.star; b.setAttribute('aria-pressed', S.star); S.n = 100; drawWords(); },
   more: () => { S.n += 200; drawWords(); },
   export: () => download('영어해설지-기록.json', { kind: 'eng-guide-record', at: Date.now(), attempts: attempts(), reviews: reviews(), stars: stars() }),
-  wiperec: async () => { if (await ask('채점 기록, 오답 메모, 외울 단어를 모두 지울까요? 되돌릴 수 없습니다.', '모두 지우기', true)) { Object.keys(localStorage).filter(k => k.startsWith(KEY)).forEach(k => localStorage.removeItem(k)); route(); toast('기록을 지웠습니다.'); } },
+  wiperec: async () => { if (await ask('채점 기록, 오답 메모, 외울 단어를 모두 지울까요? 되돌릴 수 없습니다.', '모두 지우기', true)) { (store.mem ? store.keys() : Object.keys(store)).filter(k => k.startsWith(KEY)).forEach(k => store.removeItem(k)); route(); toast('기록을 지웠습니다.'); } },
   wipe: async () => { if (await ask('이 기기에 저장된 지문 자료를 지울까요? 채점 기록은 남습니다.', '자료 지우기', true)) { try { await idb('readwrite', s => s.delete('data')); } catch { return toast('자료를 지우지 못했습니다.'); } DATA = null; V.start(); } }
 };
 main.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) A[b.dataset.act](b); else if (!e.target.closest('a')) e.target.closest('.only-en li,.only-ko li')?.classList.toggle('open'); });
@@ -356,6 +362,7 @@ main.addEventListener('submit', async e => {
 });
 
 (async () => {
+  if (store.mem) toast('이 앱은 저장을 막고 있어서 닫으면 기록이 사라집니다.');
   if (window.EMBED) DATA = window.EMBED; // PC 전용 파일에는 지문이 들어 있다
   else try { DATA = await idb('readonly', s => s.get('data')); } catch { /* 저장소를 못 쓰는 브라우저: 매번 불러온다 */ }
   if (DATA && !Core.checkData(DATA)) route(); else { DATA = null; V.start(); }
