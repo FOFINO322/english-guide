@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고2 영어 단어 시험</title>
+<meta name="claude:search" content="고2 영어 단어장으로 하루 한 번 치는 단어 시험. 서점에서 파는 단어장의 확인 테스트처럼 흰 종이에 영어 단어가 나오고, 뜻 네 개 중 하나를 고르면 바로 채점됩니다. 최대 50문제이고 결과는 구글 드라이브에 저장됩니다. 단어 퀴즈, 쪽지 시험이라고도 부릅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#1a1a1c);--ink:light-dark(#1d1d1f,#eeeeef);--sub:light-dark(#707074,#a3a3a8);--line:light-dark(#c4c4c7,#48484c);--red:light-dark(#dc3d38,#ff827b);--flag:light-dark(#e5504a,#b83f3a);--film:light-dark(#fbdeda,#4b2d2b);--tag:light-dark(#77777b,#5c5c61)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}html{-webkit-text-size-adjust:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:#0000;touch-action:manipulation}:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}[lang=en]{font-family:"Open Sans",Pretendard,"Segoe UI",Arial,sans-serif}
+.hd{flex:none;position:relative;display:flex;align-items:flex-end;gap:10px;width:100%;max-width:720px;height:88px;margin:0 auto;padding:0 0 14px 20px}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:1px;background:var(--line)}
+.flag{position:relative;z-index:2;flex:none;align-self:flex-start;width:68px;height:88px;padding:0 0 10px;background:var(--flag);color:#fff;border-radius:0 0 5px 5px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:25px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.flag small{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:0}
+.no{font-size:13px;font-weight:600;line-height:1.3;color:var(--sub);font-variant-numeric:tabular-nums}
+.e b{display:block;font-weight:700;font-size:min(21px,93cqw/var(--n));line-height:1.3;letter-spacing:-.01em}
+.m{font-size:17px;font-weight:600;line-height:27px;color:var(--red)}
+.m small{display:block;margin-top:5px;font-size:13px;font-weight:400;line-height:1.5;color:var(--sub)}
+.main{min-height:52px;padding:0 20px;border-radius:8px;background:var(--flag);color:#fff;font-size:17px;font-weight:600;text-align:center}
+
+#app{flex:1 0 auto;display:flex;flex-direction:column}#app:focus{outline:0}
+.rt{flex:1;padding:0 20px 9px 0;text-align:right;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}.rt b{color:var(--red);font-weight:700}
+.pg{position:absolute;z-index:1;left:88px;bottom:13px;height:3px;width:calc((100% - 88px)*var(--p));background:var(--flag)}
+.body{flex:1;display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:30px 0;color:var(--sub)}.big{font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.main{display:block;width:100%}.foot{min-height:80px;padding:14px 0 max(14px,env(safe-area-inset-bottom,0px))}
+.word{flex:1;min-height:130px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;text-align:center;container-type:inline-size}.word b{font-weight:700;font-size:min(42px,93cqw/var(--n));line-height:1.25;letter-spacing:-.015em}
+.ch{border-top:1px solid var(--line)}.ch button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500;line-height:1.4}
+.ch button:not(:disabled):active{background:var(--film)}.ch button:disabled{cursor:default}
+.ch i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--sub);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:500;line-height:1}
+.ch em{font-style:normal;font-size:14px;font-weight:600}.done button{color:var(--sub)}.done .good{color:var(--red);font-weight:700}.good i{background:var(--flag);color:#fff;box-shadow:none}.bad span{text-decoration:line-through}
+.score{margin-top:34px;font-size:26px;color:var(--sub);font-variant-numeric:tabular-nums}.score b{font-size:76px;font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--red);margin-right:4px}
+.save{margin-top:8px;display:grid;gap:14px;color:var(--sub)}h2{font-size:18px;font-weight:700}.body>h2{margin-top:36px;padding-bottom:10px;border-bottom:2px solid var(--ink)}.body ul:last-child{padding-bottom:32px}
+li{display:grid;grid-template-columns:46% 54%;border-bottom:1px solid var(--line)}.e{padding:13px 8px 15px 0;container-type:inline-size}.m{padding:30px 0 15px 12px}.e .no{display:block}.m small{margin-top:1px}
+@media(min-width:700px){.e b{font-size:min(24px,93cqw/var(--n))}.m{font-size:19px;line-height:31px}.word b{font-size:min(56px,93cqw/var(--n))}}
+@media(max-height:620px){.word{min-height:90px}.ch button{min-height:52px}.foot{min-height:68px;padding-top:8px}}
+</style></head><body><main id="app" tabindex="-1"></main>
+<script>
+// 단어장과 단어 시험이 같이 쓰는 부분.
+const Core=(()=>{
+const DRIVE='Google Drive',NAMES=['단어장 1 단어','단어장 2 시험 결과','단어장 3 외운 단어'];let WORDS='',QUIZ='',DONE='';
+const GAPS=[3,7,14,30],SIZE=50,MAX_WRONG=25;
+const two=n=>String(n).padStart(2,'0');
+const day=(d=new Date())=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`;
+const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return day(new Date(y,m-1,d+n))};
+const key=w=>w.toLowerCase().replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const shuffle=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 드라이브가 문서를 글로 돌려줄 때 붙이는 \ 와 굵은 글씨 표시를 없앤다.
+const clean=s=>String(s||'').replace(/\*\*/g,'').replace(/\\([^\w\s가-힣])|\\(_)/g,'$1$2').replace(/&nbsp;|\u00a0/g,' ');
+const REF=/(20\d\d|\d\d)\s*(?:년|학년도)?[\s.\-\/]*(\d{1,2})\s*(?:월|모)(?:[^0-9|]{0,8}?(\d{1,2})\s*번)?/g;
+const refs=s=>[...s.matchAll(REF)].filter(m=>+m[2]>0&&+m[2]<13).map(m=>({ex:(m[1].length<4?'20':'')+m[1]+two(m[2]),q:m[3]?+m[3]:0}));
+const ENG=/[A-Za-z]/,KOR=/[가-힣]/;
+
+// 뜻 앞의 [명] [동] 같은 품사 표시를 떼어 따로 둔다. 시험 보기에는 뜻만 나온다.
+const POS=/\[\s*(명|동|형|부|전|접|대|감|숙)[가-힣]{0,2}\s*\]/;
+function senses(m){const f=m.split(new RegExp(POS.source,'g')),out=[];if(f[0].trim())out.push({p:'',m:f[0]});for(let i=1;i<f.length;i+=2)out.push({p:f[i],m:f[i+1]});
+  return out.map(x=>({p:x.p,m:x.m.trim().replace(/^[,;\/]\s*|\s*[,;\/]$/g,'')})).filter(x=>x.m)}
+// 추가 줄 아래에 붙는 발음, 예문, 해석, 파생어, 비슷한 말.
+const MORE=/^(?:\|\s*)?(?:[-*•·]\s+)?(발음|예문|지은\s*예문|해석|파생어|비슷한\s*말|유의어)\s*[|:：]\s*(.+?)\s*\|?$/,FIELD={발음:'say',예문:'en',해석:'ko',파생어:'fam'};
+const items=s=>s.split(/[;；]/).map(x=>x.trim()).filter(Boolean).map(x=>{const p=(x.match(POS)||[])[1]||'',y=x.replace(POS,' ').trim(),i=y.search(/[~(]?[가-힣]/);return i<0?{w:y,p,m:''}:{w:y.slice(0,i).replace(/[\s:=–—-]+$/,''),p,m:y.slice(i)}}).filter(x=>ENG.test(x.w));
+function more(raw){const m=raw.trim().match(MORE);if(!m)return null;const own=/^지은/.test(m[1]),f=own?'en':FIELD[m[1]]||'syn',v=m[2].trim();
+  return{f,own,v:f==='fam'||f==='syn'?items(v):f==='say'?v.replace(/^[\[\/]\s*|\s*[\]\/]$/g,''):v}}
+
+function line(raw,del){
+  let s=raw.trim().replace(/^\|\s*/,'').replace(/^(?:[-*•·]|\d+[.)])\s+/,'');
+  const v=s.match(/^\[?(추가|삭제|제거|빼기)\]?\s*[|:：\-–—]?\s*/);
+  if(v){del=v[1]!=='추가';s=s.slice(v[0].length)}
+  if(!ENG.test(s))return null;
+  const ex=refs(s);let w='',m='';
+  if(s.includes('|')){const f=s.split('|').map(x=>x.trim()).filter(Boolean);[w='',m='']=f;if(refs(m).length&&!m.replace(REF,'').trim())m=''}
+  else{
+    s=s.replace(REF,'').replace(/[(\[]\s*[,·\s]*[)\]]/g,'').trim();
+    const p=s.match(/^(.+?)(?:\s+[-–—=]\s+|\s*[:：=–—]\s*)(.+)$/)||s.match(/^([^가-힣]+?)\s+([가-힣].*)$/);
+    if(p)[,w,m]=p;else w=s}
+  if(KOR.test(w)&&ENG.test(m)&&!KOR.test(m))[w,m]=[m,w];
+  w=w.trim();m=m.trim();
+  if(!ENG.test(w)||KOR.test(w)||w.length>60)return null;
+  if(!del&&!KOR.test(m))return null;
+  const sn=senses(m);return{del:!!del,w,m:sn.map(x=>x.m).join(', '),sn,ex}}
+function wordDoc(f){const ops=[],del=/삭제|제거/.test(f.title)&&!/추가/.test(f.title);
+  for(const l of clean(f.text).split('\n')){const d=more(l),last=ops.at(-1);
+    if(d){if(last&&!last.del){(last.more||={})[d.f]=d.v;if(d.f==='en')last.more.from=d.own?null:last.ex[0]||null}continue}
+    const o=line(l,del);if(o)ops.push(o)}
+  return{t:Date.parse(f.createdTime)||0,ops}}
+
+function quizDoc(f){
+  const t=clean(f.text),d=(t.match(/시험 친 날\s*:\s*(\d{4}-\d\d-\d\d)/)||f.title.match(/(\d{4}-\d\d-\d\d)/)||[])[1];if(!d)return null;
+  const pick=n=>((t.match(new RegExp('^'+n+'\\s*:(.*)$','m'))||[])[1]||'').split(';').map(key).filter(x=>x&&x!=='없음');
+  return{t:Date.parse(f.createdTime)||0,date:d,ok:pick('맞음'),no:pick('틀림')}}
+
+// 저장된 문서를 시간 순서대로 다시 따라가며 지금의 단어장을 계산한다.
+function build(wordFiles,quizFiles,today=day()){
+  const W=new Map(),seen=new Set(),ev=wordFiles.map(wordDoc);
+  const quizzes=quizFiles.map(quizDoc).filter(Boolean).sort((a,b)=>a.t-b.t).filter(q=>!seen.has(q.date)&&seen.add(q.date));
+  for(const e of[...ev,...quizzes].sort((a,b)=>a.t-b.t)){
+    if(e.ops)for(const o of e.ops){
+      const k=key(o.w);if(o.del){W.delete(k);continue}
+      let w=W.get(k);
+      if(!w)W.set(k,w={k,w:o.w,sn:[],more:{},ex:[],at:e.t,n:0,stage:0,rest:'',review:false,asked:'',last:null});
+      else if(w.rest)Object.assign(w,{rest:'',n:0,stage:0,review:false,asked:'',last:null});
+      for(const x of o.sn){const cut=m=>m.split(/[,;]/).map(v=>v.trim()).filter(Boolean),had=w.sn.flatMap(y=>cut(y.m)),add=cut(x.m).filter(v=>!had.includes(v)),same=w.sn.find(y=>cut(y.m).some(v=>cut(x.m).includes(v)));
+        if(same&&!same.p)same.p=x.p;if(!add.length)continue;
+        const to=w.sn.find(y=>y.p===x.p);if(to&&x.p)to.m+=', '+add.join(', ');else w.sn.push({p:x.p,m:add.join(', ')})}
+      if(o.more){if(o.more.en&&!o.more.ko)delete w.more.ko;Object.assign(w.more,o.more)}
+      for(const x of o.ex){const same=w.ex.find(y=>y.ex===x.ex&&(y.q===x.q||!y.q||!x.q));if(!same)w.ex.push(x);else if(!same.q)same.q=x.q}
+    }else for(const[list,good]of[[e.ok,true],[e.no,false]])for(const k of list){
+      const w=W.get(k);if(!w)continue;
+      if(w.rest)Object.assign(w,{rest:'',n:0,review:true});
+      w.asked=e.date;w.last=good;
+      if(!good){w.n=0;w.stage=0}
+      else if(++w.n>=2){w.rest=plus(e.date,GAPS[w.stage]);w.stage=Math.min(w.stage+1,GAPS.length-1);w.n=0;w.review=false}}}
+  for(const w of W.values()){w.m=w.sn.map(x=>x.m).join(', ');w.ex.sort((a,b)=>a.ex-b.ex||a.q-b.q);
+    if(w.rest&&w.rest<=today)Object.assign(w,{back:w.rest,rest:'',n:0,review:true})}
+  return{words:[...W.values()],active:[...W.values()].filter(w=>!w.rest),quizzes}}
+
+// 오늘 낼 단어: 틀린 것(25개까지), 복습, 한 번 맞힌 것, 새 단어, 남은 틀린 것 순서.
+function pick(active,today=day(),r=Math.random){
+  const bad=[],rev=[],once=[],fresh=[];
+  for(const w of active){
+    if(w.asked===today)continue;
+    if(w.back)rev.push(w);
+    else if(!w.asked)fresh.push(w);
+    else if(!w.last)bad.push(w);
+    else if(w.n&&plus(w.asked,2)<=today)once.push(w)}
+  const b=shuffle(bad,r).sort((x,y)=>y.asked<x.asked?-1:y.asked>x.asked?1:0);
+  rev.sort((x,y)=>x.back<y.back?-1:1);once.sort((x,y)=>x.asked<y.asked?-1:1);fresh.sort((x,y)=>x.at-y.at);
+  return shuffle([...b.slice(0,MAX_WRONG),...rev,...once,...fresh,...b.slice(MAX_WRONG)].slice(0,SIZE),r)}
+
+const SPARE=['버리다','증가하다','결과','영향을 미치다','드문','제안하다','환경','유지하다','명백한','감소하다','노력','설명하다','복잡한','허락하다','경향','비교하다','충분한','거절하다','목적','발견하다','익숙한','막다','태도','포함하다'];
+const parts=m=>m.split(/[,;\/]/).map(x=>x.replace(/[~\s().]/g,'')).filter(Boolean);
+const kind=m=>/다$/.test(m.trim())?1:/(한|은|는|인|의|된|운|적)$/.test(m.trim())?2:/(게|히|으로|로)$/.test(m.trim())?3:0;
+// 보기 4개. 뜻이 겹치는 단어는 빼고, 되도록 같은 품사의 뜻을 섞는다.
+function choices(w,all,r=Math.random){
+  const used=[w.m],clash=m=>used.some(u=>{const a=parts(u);return parts(m).some(x=>a.includes(x))}),k=kind(w.m);
+  const own=shuffle(all.filter(x=>x.k!==w.k).map(x=>x.m),r),near=m=>kind(m)===k,sp=shuffle(SPARE,r);
+  for(const m of[...own.filter(near),...sp.filter(near),...own,...sp]){if(used.length>3)break;if(!clash(m))used.push(m)}
+  return shuffle(used,r)}
+
+const store={get(k,f){try{return JSON.parse(localStorage.getItem('voca:'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('voca:'+k,JSON.stringify(v))}catch{}}};
+const call=async(mcp,tool,input)=>{const r=await mcp.callTool(DRIVE,tool,input,{cache:false}),p=r?.payload;if(!p||typeof p!=='object')throw{code:'upstream_error'};return p};
+async function folder(mcp,id,extra=''){
+  const out=new Map();let pageToken;
+  for(let i=0;i<60;i++){
+    const p=await call(mcp,'search_files',{query:`parentId = '${id}' and trashed = false${extra}`,pageSize:40,snippetVerbosity:'DETAILED',...(pageToken?{pageToken}:{})}),fs=p.files||[];
+    for(const f of fs)if(!f.trashed&&!/folder$/.test(f.mimeType))out.set(f.id,{id:f.id,title:String(f.title||''),createdTime:f.createdTime,mod:f.modifiedTime,text:f.contentSnippet||'',url:f.viewUrl});
+    pageToken=p.nextPageToken;if(!fs.length||!pageToken)break}
+  // 글이 비었거나 길어서 잘렸을 수 있는 문서만 따로 전부 읽는다.
+  const old=store.get('full',{}),keep={};
+  for(const f of out.values())if(!f.text||f.text.length>4400||/(\.\.\.|…)\s*$/.test(f.text)){
+    const c=f.id+f.mod;f.text=old[c]??String((await call(mcp,'read_file_content',{fileId:f.id})).fileContent||'');if(f.text)keep[c]=f.text}
+  if(Object.keys(keep).length)store.set('full',{...old,...keep});
+  return[...out.values()]}
+// 내 드라이브에서 이름으로 폴더 3개를 찾는다. 같은 이름이 여럿이면 먼저 만든 것을 쓴다.
+async function setup(mcp){
+  if(WORDS)return;const got={};let pageToken;
+  for(let i=0;i<10;i++){const p=await call(mcp,'search_files',{query:"title contains '단어장' and mimeType = 'application/vnd.google-apps.folder' and owner = 'me' and trashed = false",pageSize:40,excludeContentSnippets:true,...(pageToken?{pageToken}:{})}),fs=p.files||[];
+    for(const f of fs)if(!f.trashed&&/folder$/.test(f.mimeType)&&NAMES.includes(f.title)&&!(got[f.title]?.createdTime<=f.createdTime))got[f.title]=f;
+    pageToken=p.nextPageToken;if(!fs.length||!pageToken)break}
+  if(NAMES.some(n=>!got[n]))throw{code:'folders'};[WORDS,QUIZ,DONE]=NAMES.map(n=>got[n].id)}
+async function load(mcp){await setup(mcp);const[words,quiz]=await Promise.all([folder(mcp,WORDS),folder(mcp,QUIZ)]);return{words,quiz}}
+// 바뀐 것이 있는지만 가볍게 본다.
+async function mark(mcp){await setup(mcp);const p=await call(mcp,'search_files',{query:`(parentId = '${WORDS}' or parentId = '${QUIZ}') and trashed = false`,orderBy:'modifiedTime desc',pageSize:20,excludeContentSnippets:true});return(p.files||[]).filter(f=>!f.trashed).map(f=>f.id+f.modifiedTime).join()}
+const WHY={folders:'드라이브에 단어장 폴더가 없어요. 클로드에게 설치 안내대로 폴더를 만들어 달라고 해 주세요.',needs_reauth:'구글 드라이브 연결이 풀렸어요. 클로드 설정의 커넥터에서 다시 연결해 주세요.',server_not_connected:'구글 드라이브가 연결되어 있지 않아요. 클로드 설정의 커넥터에서 연결해 주세요.',selection_required:'구글 드라이브 연결이 여러 개예요. 하나를 골라 주세요.',approval_required:'드라이브 사용을 허용해야 해요.',consent_required:'드라이브 사용을 허용해야 해요.',not_in_manifest:'이 페이지에 드라이브 사용이 허용되지 않았어요.',blocked_by_policy:'이 계정에서는 드라이브를 쓸 수 없어요.',rate_limited:'요청이 잠시 막혔어요. 조금 뒤에 다시 해 주세요.',none:'지금 화면에서는 드라이브를 쓸 수 없어요. 클로드에 로그인한 상태로 열어 주세요.'};
+const why=(e,f)=>WHY[e?.code]||f;
+const connect=()=>window.claude?.use?Promise.race([window.claude.use('mcp').catch(()=>null),new Promise(r=>setTimeout(r,25000,null))]):Promise.resolve(null);
+const exam=id=>`${id.slice(2,4)}년 ${+id.slice(4)}월`;
+return{DRIVE,get WORDS(){return WORDS},get QUIZ(){return QUIZ},get DONE(){return DONE},GAPS,SIZE,day,plus,key,esc,shuffle,line,quizDoc,build,pick,choices,store,call,folder,load,mark,why,connect,exam}})();
+</script>
+<script>{
+const app=document.getElementById('app'),{esc,store}=Core,md=s=>{const[,m,d]=s.split('-').map(Number);return`${m}월 ${d}일`};
+let mcp=null,files=null,data=null,view='wait',msg='단어를 가져오고 있어요',run=store.get('run',null),saving=false,err='',timer=0;
+if(!(run&&Array.isArray(run.qs)&&run.qs.length))run=null;
+const put=()=>store.set('run',run);
+const len=(()=>{const c=document.createElement('canvas').getContext('2d');c.font='700 100px "Open Sans","Segoe UI",Arial,sans-serif';return w=>Math.max(...w.split(/[\s-]+/).map(x=>c.measureText(x).width),60)/100})();
+const li=(w,m,s,i)=>`<li style="--n:${len(w)}"><span class="e"><span class="no">${String(i+1).padStart(2,'0')}</span><b lang="en">${esc(w)}</b></span><span class="m">${esc(m)}${s?`<small>${esc(s)}</small>`:''}</span></li>`;
+const good=q=>q.a===q.m,done=()=>run&&run.i>=run.qs.length;
+// 방금 친 시험을 저장된 기록에 더해, 오늘 외운 것으로 빠지는 단어를 계산한다.
+const text=()=>{const ok=run.qs.filter(good),no=run.qs.filter(q=>!good(q));return{ok,no,title:`단어 시험 ${run.date} - ${run.qs.length}개 중 ${ok.length}개`,core:[`단어 시험 결과`,`시험 친 날: ${run.date}`,`끝난 때: ${run.end}`,`점수: ${run.qs.length}개 중 ${ok.length}개 맞음`,`맞음: ${ok.map(q=>q.w).join('; ')||'없음'}`,`틀림: ${no.map(q=>q.w).join('; ')||'없음'}`]}};
+const after=d=>{const t=text(),quiz=files.quiz.filter(f=>Core.quizDoc(f)?.date!==run.date);return Core.build(files.words,[...quiz,{title:t.title,text:t.core.join('\n'),createdTime:new Date().toISOString()}],d)};
+const learned=()=>after(run.date).words.filter(w=>w.rest&&w.asked===run.date);
+// 단어를 더 넣지 않으면 언제 다시 낼 단어가 생기는지.
+const nextDay=()=>{for(let i=1;i<41;i++){const d=Core.plus(run.date,i);if(Core.pick(after(d).active,d).length)return d}return'없음'};
+const btn=(a,t)=>`<button class="main" data-a="${a}">${t}</button>`;
+// 책 속지처럼 위에 깃발과 줄을 둔다. 줄의 붉은 부분이 어디까지 풀었는지 보여 준다.
+const page=(d,right,body,p=0)=>{const[,m,n]=d.split('-').map(Number);return`<header class="hd"><h1 class="flag"><small>${m}월</small>${n}일</h1><p class="rt">${right}</p><i class="pg" style="--p:${p}"></i></header><div class="body">${body}</div>`};
+const plain=(d,t,s,b='')=>page(d,'단어 시험',`<div class="mid"><h2 class="big">${t}</h2><p>${s}</p></div><div class="foot">${b}</div>`);
+const V={
+wait:()=>page(Core.day(),'단어 시험',`<div class="mid"><p role="status">${esc(msg)}</p></div><div class="foot">${err?btn('load','다시 시도'):''}</div>`),
+start(){const t=Core.day(),n=Core.pick(data.active,t).length,all=data.active.length;
+  return n?plain(t,`오늘은 ${n}문제예요`,'단어를 보고 맞는 뜻을 고르세요.<br>같은 단어를 두 번 맞히면 단어장에서 빠져요.',btn('begin','시험 시작'))
+  :plain(t,'오늘은 칠 단어가 없어요',all?'어제 맞힌 단어는 하루 쉬고 다시 나와요.':data.words.length?'모두 외웠어요. 까먹을 때쯤 다시 나와요.':'듀엣에게 단어장에 단어를 넣어 달라고 말해 보세요.')},
+quiz(){const q=run.qs[run.i],a=q.a!=null;
+  return page(run.date,`<b>${run.i+1}</b> / ${run.qs.length}`,`<p class="word" lang="en" style="--n:${len(q.w)}"><b>${esc(q.w)}</b></p><div class="ch${a?' done':''}">${q.ch.map((m,n)=>`<button data-a="pick" data-v="${n}" ${a?'disabled':''} class="${a?m===q.m?'good':m===q.a?'bad':'':''}"><i>${n+1}</i><span>${esc(m)}</span>${a&&m===q.m?'<em>정답</em>':a&&m===q.a?'<em>고른 답</em>':''}</button>`).join('')}</div><div class="foot" role="status">${a&&!good(q)?btn('next',run.i+1<run.qs.length?'다음 문제':'결과 보기'):''}</div>`,(run.i+(a?1:0))/run.qs.length)},
+end(){const t=text(),L=learned();
+  return sheet(run.date,t.ok.length,run.qs.length,t.no.map((q,i)=>li(q.w,q.m,`고른 답: ${q.a}`,i)),L,saving?'<p>드라이브에 저장하고 있어요. 허용을 묻는 창이 뜨면 허용해 주세요.</p>':run.saved?'<p>드라이브에 저장했어요. 듀엣도 볼 수 있어요.</p>':`<p>${esc(err||'아직 드라이브에 저장하지 않았어요.')}</p>${btn('save','드라이브에 저장')}`)},
+past(){const q=data.quizzes.find(x=>x.date===Core.day()),f=k=>data.words.find(w=>w.k===k);
+  return sheet(q.date,q.ok.length,q.ok.length+q.no.length,q.no.map((k,i)=>li(f(k)?.w||k,f(k)?.m||'','',i)),data.words.filter(w=>w.rest&&w.asked===q.date),'<p>오늘 시험은 끝났어요. 내일 다시 만나요.</p>')}};
+const sheet=(d,ok,n,bad,L,s)=>page(d,'시험 결과',`<p class="score" aria-label="${n}문제 중 ${ok}개 맞음"><b>${ok}</b> / ${n}</p><div class="save" role="status">${s}</div>
+${bad.length?`<h2>틀린 단어 ${bad.length}개</h2><ul>${bad.join('')}</ul>`:''}${L.length?`<h2>단어장에서 빠진 단어 ${L.length}개</h2><ul>${L.map((w,i)=>li(w.w,w.m,`${md(w.rest)}에 다시 나와요`,i)).join('')}</ul>`:''}`,n?ok/n:0);
+function draw(v=view){const moved=v!==view;view=v;app.innerHTML=V[v]();if(moved){scrollTo(0,0);app.focus({preventScroll:true})}}
+async function load(){
+  err='';msg='단어를 가져오고 있어요';draw('wait');
+  try{if(!mcp)mcp=await Core.connect();if(!mcp)throw{code:'none'};files=await Core.load(mcp)}
+  catch(e){err='x';msg=Core.why(e,'드라이브에서 단어를 가져오지 못했어요.');draw('wait');return}
+  route()}
+function route(){const t=Core.day();data=Core.build(files.words,files.quiz,t);
+  const has=d=>data.quizzes.some(q=>q.date===d);
+  if(run&&!run.saved&&done()&&!has(run.date))return draw('end');
+  if(run&&!done()&&run.date===t&&!has(t))return draw('quiz');
+  if(run&&run.saved&&run.date===t&&has(t))return draw('end');
+  if(run){run=null;put()}
+  draw(has(t)?'past':'start')}
+async function find(folder,title){const p=await Core.call(mcp,'search_files',{query:`parentId = '${folder}'`,orderBy:'modifiedTime desc',pageSize:20,excludeContentSnippets:true});return(p.files||[]).some(f=>String(f.title).startsWith(title))}
+const make=(title,lines,parentId)=>Core.call(mcp,'create_file',{title,textContent:lines.join('\n'),contentMimeType:'text/plain',parentId});
+async function save(){
+  if(saving||run.saved)return;saving=true;err='';draw('end');
+  try{
+    const t=text(),L=learned();
+    if(!await find(Core.QUIZ,`단어 시험 ${run.date}`))await make(t.title,[...t.core,`다음 시험 날: ${nextDay()}`,'','[틀린 단어]',...(t.no.length?t.no.map(q=>`${q.w}: 뜻은 ${q.m}, 고른 답은 ${q.a}`):['없음']),'','[단어장에서 빠진 단어]',...(L.length?L.map(w=>`${w.w}: ${w.m}, ${w.rest}에 다시 나옴`):['없음'])],Core.QUIZ);
+    if(L.length&&!await find(Core.DONE,`외운 단어 ${run.date}`))await make(`외운 단어 ${run.date} - ${L.length}개`,['두 번 맞혀서 단어장에서 뺀 단어입니다. 적힌 날이 되면 단어장에 저절로 다시 나옵니다.','',...L.map(w=>`${w.w} | ${w.m} | 다시 나오는 날 ${w.rest}`)],Core.DONE);
+    run.saved=true;put()
+  }catch(e){err=Core.why(e,'저장됐는지 확인하지 못했어요. 아래 버튼을 누르면 확인하고 저장할게요.')}
+  saving=false;draw('end')}
+const A={load,save,
+begin(){const t=Core.day();data=Core.build(files.words,files.quiz,t);const ws=Core.pick(data.active,t);if(!ws.length)return draw('start');
+  run={date:t,i:0,qs:ws.map(w=>({w:w.w,m:w.m,ch:Core.choices(w,data.words),a:null}))};put();draw('quiz')},
+pick(v){const q=run.qs[run.i];if(!q||q.a!=null)return;q.a=q.ch[+v];put();draw();if(good(q))timer=setTimeout(A.next,650);else app.querySelector('[data-a=next]').focus({preventScroll:true})},
+next(){clearTimeout(timer);if(run.qs[run.i]?.a==null)return;run.i++;if(done()){const n=new Date();run.end=`${Core.day(n)} ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;put();draw('end');save()}else{put();draw();scrollTo(0,0)}}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+// 답을 고른 직후에 닫혔으면 다음 문제부터 잇는다.
+if(run&&!done()&&run.qs[run.i].a!=null){run.i++;if(done())run.end||=Core.day()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp&&['start','past'].includes(view)||!document.hidden&&view==='end'&&run?.saved&&run.date!==Core.day())load()});
+load();
+}</script></body></html>
